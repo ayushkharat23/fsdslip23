@@ -1,0 +1,42 @@
+<html>
+<script>
+    // Ask number of students
+    let n = parseInt(prompt("Enter number of students:"));
+    // Declare array
+    let students = [];
+
+    // Input data using direct indexing
+    for (let i = 0; i < n; i++) {
+        let name = prompt("Enter student name:");
+        let marks = parseFloat(prompt("Enter marks:"));
+
+        // Direct assignment (no push)
+        students[i] = {
+            name: name,
+            marks: marks
+        };
+    }
+    // Function to display students
+    function displayStudents(arr) {
+        document.write("<h3>Student List:</h3>");
+        for (let i = 0; i < arr.length; i++) {
+            document.write(arr[i].name + " : " + arr[i].marks + "<br>");
+        }
+    }
+    // Function to calculate average
+    function calculateAverage(arr) {
+        let total = 0;
+
+        for (let i = 0; i < arr.length; i++) {
+            total = total + arr[i].marks;
+        }
+
+        const avg = total / arr.length;
+        document.write("<br><b>Average Marks : </b> " + avg + "<br>");
+    }
+
+    displayStudents(students);
+    calculateAverage(students)
+
+</script>
+</html>
